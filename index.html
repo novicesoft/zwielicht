@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zwielicht</title>
+<meta name="claude:search" content="Zwielicht is a two-channel polyphonic synthesizer that runs in the browser and is built for the iPhone, in the tradition of the big Japanese polysynths of the late 1970s. You play brass, pads and leads with polyphonic aftertouch and a ribbon, edit every parameter, or let the auto mode compose and perform rainy future-noir pieces live. Dark red lacquer panel with a night skyline whose windows light up with the notes. German interface.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Zweikanal-Synthesizer mit Auto-Modus für das iPhone">
+<meta name="theme-color" content="#4a0d15">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zwielicht">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" data-view="stadt">
+  <header id="kopf">
+    <h1 class="marke">Zwielicht</h1>
+    <button id="klangwahl" type="button" aria-haspopup="dialog"><span id="kw-spur">Du</span><strong id="kw-name">Großes Blech</strong></button>
+    <button id="spiel" type="button" aria-label="Auto-Modus starten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4.5v15l12.5-7.5z"/><path class="pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span>Auto</span></button>
+  </header>
+  <nav id="reiter" role="tablist" aria-label="Ansicht">
+    <button type="button" role="tab" data-v="stadt" aria-selected="true">Stadt</button>
+    <button type="button" role="tab" data-v="klang" aria-selected="false">Klang</button>
+    <button type="button" role="tab" data-v="misch" aria-selected="false">Mischung</button>
+    <button type="button" role="tab" data-v="raum" aria-selected="false">Raum</button>
+  </nav>
+
+  <main id="buehne">
+    <section id="v-stadt" class="ansicht">
+      <canvas id="stadt" aria-label="Skyline. Jeder Turm ist eine Spur, jedes Fenster ein klingender Ton."></canvas>
+      <div id="stueck">
+        <h2 id="titel">Die Stadt ist noch still</h2>
+        <div id="werkzeug">
+          <button type="button" id="weiter" aria-label="Nächstes Stück" title="Nächstes Stück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM16.5 5H19v14h-2.5z"/></svg></button>
+          <button type="button" id="merken" aria-label="Stück merken" title="Stück merken" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg></button>
+          <button type="button" id="mehr" aria-label="Einstellungen und gemerkte Stücke" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9v2H4zm14 0h2v2h-2zM4 16h3v2H4zm8 0h8v2h-8z"/><circle cx="15.5" cy="7" r="2.6"/><circle cx="9.5" cy="17" r="2.6"/></svg></button>
+        </div>
+        <p id="zeile">Starte ein Stück oder spiel selbst.</p>
+      </div>
+      <div id="lenken">
+        <div id="form" aria-hidden="true"></div>
+        <div id="stimmung" class="kette" role="radiogroup" aria-label="Stimmung"></div>
+        <div id="zuege"></div>
+      </div>
+    </section>
+
+    <section id="v-klang" class="ansicht" hidden>
+      <div class="zeile">
+        <div id="spuren" class="kette" role="radiogroup" aria-label="Spur"></div>
+      </div>
+      <div class="zeile">
+        <div id="seiten" class="kette" role="tablist" aria-label="Baugruppe"></div>
+        <output id="anzeige" aria-live="off"></output>
+      </div>
+      <div id="pult"></div>
+    </section>
+
+    <section id="v-misch" class="ansicht" hidden>
+      <div id="mischpult"></div>
+    </section>
+
+    <section id="v-raum" class="ansicht" hidden>
+      <div class="zeile">
+        <div id="raeume" class="kette" role="tablist" aria-label="Raum"></div>
+        <output id="anzeige2" aria-live="off"></output>
+      </div>
+      <div id="raumpult"></div>
+    </section>
+  </main>
+
+  <section id="manual" aria-label="Tastatur">
+    <div id="leiste">
+      <button type="button" id="okt-ab" aria-label="Oktave tiefer">−</button>
+      <output id="okt" aria-label="Oktave">C3</output>
+      <button type="button" id="okt-auf" aria-label="Oktave höher">+</button>
+      <button type="button" id="halten" aria-pressed="false">Halten</button>
+      <button type="button" id="akkord">Akkord aus</button>
+      <button type="button" id="skala" aria-pressed="false">Skala</button>
+    </div>
+    <div id="band" role="slider" aria-label="Ribbon, zieht die Tonhöhe" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i><span>Ribbon</span></div>
+    <div id="tasten"></div>
+  </section>
+</div>
+
+<div id="start">
+  <div>
+    <p class="marke gross">Zwielicht</p>
+    <p>Zweikanal-Synthesizer für lange Nächte. Spiel ihn selbst oder lass ihn komponieren.</p>
+    <button type="button" id="start-auto" class="haupt">Stück starten</button>
+    <button type="button" id="start-spiel">Selbst spielen</button>
+  </div>
+</div>
+
+<div id="hinweis" role="status" hidden></div>
+<dialog id="blatt"><div id="blatt-inhalt"></div></dialog>
+
+<script src="engine/params.js"></script>
+<script src="engine/dsp.js"></script>
+<script src="engine/voices.js"></script>
+<script src="engine/presets.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/composer.js"></script>
+<script src="engine/worklet.js"></script>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>
