@@ -52,21 +52,21 @@
       titles: ['Über Sektor {n}', 'Schornsteine bei Nacht', 'Anflug auf die Innenstadt', 'Fenster im {s}. Stock', 'Landeplatz Nord', 'Smog, erste Sonne', 'Lichter bis zum Horizont', 'Turm {n}, Westseite'],
     },
     blues: {
-      name: 'Regenblues', text: 'Ein einsames Solo mit gezogenen Tönen über dunklen Akkorden', bpm: [48, 58], beats: 4, rub: 0.045, scales: ['aeolisch', 'dorisch'],
+      name: 'Regenblues', text: 'Schwellendes Blech, dann ein einsames Solo mit gezogenen Tönen über dunklen Flächen', bpm: [46, 54], beats: 4, rub: 0.045, scales: ['aeolisch', 'dorisch'],
       progMin: {
         A: ['0m9 0m9 0m9 0m9 5m9 5m9 0m9 0m9 8maj7 7sus 0m9 0m9', '0madd9 0madd9 8maj7 8maj7 5m9 5m9 0m9 0m9 10 8maj7 0m9 0m9', '0m9 0m9 5m7/0 0m9 5m9 5m9 0m9 0m9 7m7 5m9 0m9 7sus'],
         B: ['8maj7 10 0m9 0m9', '5m9 7m7 8maj7 8maj7', '3maj7 10 5m9 7sus'],
       },
       form: [
-        ['Regen', 3, 0.25, 'A', '', { pad: 'slow', bass: 'long' }],
+        ['Regen', 3, 0.45, 'A', '', { pad: 'hold', bass: 'drone', brass: 'farewell', perc: 'open' }],
         ['Erste Strophe', 12, 0.45, 'A', 'solo', { pad: 'hold', bass: 'long', lead: 'solo' }],
         ['Zweite Strophe', 12, 0.68, 'A', 'solo2', { pad: 'hold', bass: 'long', lead: 'solo', keys: 'fills', choir: 'soft' }],
         ['Treppenhaus', 4, 0.3, 'B', '', { pad: 'hold', bell: 'sparse', keys: 'fills', bass: 'long' }],
-        ['Letzte Strophe', 12, 0.55, 'A', 'solo', { pad: 'hold', bass: 'long', lead: 'solo', bell: 'sparse', choir: 'soft' }],
-        ['Tür zu', 3, 0.2, 'A', '', { pad: 'slow', bass: 'long', bell: 'sparse' }],
+        ['Letzte Strophe', 12, 0.6, 'A', 'solo', { pad: 'hold', bass: 'long', lead: 'solo', choir: 'soft' }],
+        ['Tür zu', 3, 0.3, 'A', '', { pad: 'slow', bass: 'drone', brass: 'farewell', perc: 'close' }],
       ],
-      cells: 'weit', leap: 0.2, range: [62, 84], patches: { pad: 'nebel nebelblech streicher schwebe', lead: 'dach dach rohr silber', bass: 'wasser', keys: 'tine nachtklavier', bell: 'glasspiel kristall', choir: 'geister', brass: 'nebelblech' },
-      room: { rti: [6, 9], rsz: 1.15, rdm: 4600, dsy: 4, dfb: 0.4, arg: 0.62, awi: 0.18, ath: 0.42, aci: 0.3, afl: 0.22 },
+      cells: 'weit', leap: 0.2, range: [62, 84], patches: { pad: 'streicher schwebe nebel', lead: 'dach', bass: 'wasser motor', keys: 'tine', bell: 'glasspiel kristall', choir: 'geister', brass: 'blech fanfare' },
+      room: { rti: [8, 11], rsz: 1.3, rdm: 4800, dsy: 4, dfb: 0.42, arg: 0.62, awi: 0.18, ath: 0.42, aci: 0.3, afl: 0.22 },
       titles: ['Regen im {k}. Stock', 'Balkon ohne Aussicht', 'Drei Uhr, kein Schlaf', 'Whisky und Wetter', 'Allein mit dem Ventilator', 'Nasse Treppe', 'Kein Anruf seit {w}'],
     },
     jagd: {
@@ -283,7 +283,7 @@
   class Composer {
     constructor(engine) {
       this.e = engine; this.on = false; this.q = []; this.song = null; this.bar = 0; this.next = 0; this.id = 0; this.list = 0;
-      this.set = { mood: 'wechsel', key: -1, tempo: 1, dichte: 0.55, kraft: 0.5, melodie: 0.75, laenge: 1, raum: true };
+      this.set = { mood: 'blues', key: -1, tempo: 1, dichte: 0.55, kraft: 0.5, melodie: 0.75, laenge: 1, raum: true };
       this.lock = {}; this.say = null; this.gap = 0; this.last = ''; this.work = null;
     }
     tell(m) { if (this.say) this.say(m); }

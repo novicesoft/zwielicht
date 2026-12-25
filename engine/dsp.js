@@ -272,11 +272,10 @@
     }
   }
 
-  /* Regen, Wind, Donner, Stadtbrummen, Überflüge – alles synthetisch */
+  /* Regen (reines Rauschen, keine einzelnen Tropfen), Wind, Donner, Stadtbrummen, Überflüge – alles synthetisch */
   class Weather {
     constructor(fs) {
       this.fs = fs; this.s = 7919; this.z = new Float64Array(40); this.lv = new Float64Array(5);
-      this.drop = Array.from({ length: 10 }, () => ({ a: 0, p: 0, i: 0, k: 0, l: 0, r: 0 })); this.dn = 0;
       this.wa = 0; this.wt = 0.5; this.wn = 0; this.wf = 500;
       this.th = 0; this.te = 0; this.tg = 0; this.tn = fs * 14; this.tp = 0;
       this.fl = -1; this.fT = 9; this.fn = fs * 25; this.fp = 0; this.fq = 0; this.fdir = 1; this.fbase = 70;
@@ -300,19 +299,6 @@
           outL[i] += (e - c) * g * 0.085; outR[i] += (f - d) * g * 0.085;
         }
         z[0] = a; z[1] = b; z[2] = c; z[3] = d; z[4] = e; z[5] = f;
-        this.s = s; this.dn -= n;
-        while (this.dn <= 0) {
-          const o = this.drop[(this.rnd() * 10) | 0], u = this.rnd();
-          this.dn += (fs / (4 + 60 * lv[0])) * (0.2 + 1.6 * this.rnd());
-          o.a = (0.02 + 0.09 * u * u * u) * lv[0]; o.i = (900 + 4200 * this.rnd() * this.rnd()) / fs; o.k = Math.exp(-1 / (fs * (0.0015 + 0.011 * this.rnd()))); o.p = 0;
-          const pn = this.rnd(); o.l = Math.sqrt(1 - pn); o.r = Math.sqrt(pn);
-        }
-        for (const o of this.drop) if (o.a > 1e-5) {
-          let a2 = o.a, p = o.p; const { i: inc, k, l, r } = o;
-          for (let i = 0; i < n; i++) { p += inc; if (p >= 1) p -= 1; const y = sin1(p) * a2; a2 *= k; outL[i] += y * l; outR[i] += y * r; }
-          o.a = a2; o.p = p;
-        }
-        s = this.s;
       }
       if (lv[1] > 1e-4) {
         if ((this.wn -= n) <= 0) { this.s = s; this.wn = fs * (1.5 + 3.5 * this.rnd()); this.wt = this.rnd(); s = this.s; }

@@ -138,7 +138,7 @@
     ['ath', 'Donner', 0, 1, 0.3, 'lin', '%'],
     ['aci', 'Stadt', 0, 1, 0.25, 'lin', '%'],
     ['afl', 'Überflug', 0, 1, 0.25, 'lin', '%'],
-    ['alv', 'Atmosphäre', 0, 1, 0.6, 'lin', '%'],
+    ['alv', 'Atmosphäre', 0, 1, 0.5, 'lin', '%'],
     ['msa', 'Band', 0, 1, 0.3, 'lin', '%'],
     ['mto', 'Klangfarbe', -1, 1, 0, 'lin', '±'],
     ['mwi', 'Breite', 0, 1.5, 1, 'lin', '%'],
