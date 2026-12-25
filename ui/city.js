@@ -1,7 +1,7 @@
 /* Die Stadt: Jeder Turm ist eine Spur, jede Etage eine Tonhöhe, jedes helle Fenster ein klingender Ton. */
 const ZW = globalThis.ZW;
 const rand = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) | 0) >>> 0) / 4294967296;
-const C = { sky: ['#2c070d', '#5b141c', '#a5463f', '#e6a189'], far: '#8e3a38', mid: '#5a1a20', near: '#160407', dark: '#2b0a10', eis: [174, 240, 246], elf: [255, 232, 200], rauch: [240, 170, 150] };
+const C = { sky: ['#001219', '#022836', '#006475', '#00c4bb'], far: '#00606d', mid: '#00424d', near: '#000000', dark: '#022836', eis: [0, 196, 187], elf: [227, 244, 241], rauch: [2, 125, 131] };
 /* Reihenfolge der Türme von links nach rechts, Breite und Höhe im Verhältnis */
 const TOWERS = [
   ['bass', 1.15, 0.5, 'flat'], ['pad', 1.2, 0.72, 'step'], ['choir', 0.8, 0.6, 'dome'], ['brass', 1.25, 0.94, 'mast'], ['live', 1.1, 0.8, 'slant'],
@@ -32,7 +32,7 @@ export class City {
       if (roof === 'step') { g.fillRect(x + w * 0.2, y - 9, w * 0.6, 10); g.fillRect(x + w * 0.36, y - 16, w * 0.28, 8); } else if (roof === 'mast') { g.fillRect(x + w * 0.3, y - 7, w * 0.4, 8); g.fillRect(x + w / 2 - 1, y - 34, 2, 36); } else if (roof === 'needle') { g.beginPath(); g.moveTo(x, y + 1); g.lineTo(x + w / 2, y - 24); g.lineTo(x + w, y + 1); g.fill(); g.fillRect(x + w / 2 - 0.75, y - 42, 1.5, 24); } else if (roof === 'dome') { g.beginPath(); g.ellipse(x + w / 2, y + 1, w / 2, w * 0.38, 0, Math.PI, 0); g.fill(); } else if (roof === 'slant') { g.beginPath(); g.moveTo(x, y + 1); g.lineTo(x, y - w * 0.42); g.lineTo(x + w, y + 1); g.fill(); }
       const cols = Math.max(3, Math.min(7, Math.round(w / 8))), cw = (w - 6) / cols, foot = 24, room = Math.max(6, h - foot - 6), rows = Math.max(1, Math.min(30, Math.floor(room / 9))), rh = room / rows; g.fillStyle = C.dark;
       for (let a = 0; a < rows; a++) for (let b = 0; b < cols; b++) g.fillRect(x + 3 + b * cw + 1, y + 6 + a * rh + 1, cw - 2, Math.max(2, rh - 3));
-      const part = ZW.PART[id]; this.t.push({ id, part, x, w, y, h, cols, cw, rows, rh, lit: new Float32Array(rows * cols) }); g.fillStyle = 'rgb(229,167,151)'; g.font = `600 ${Math.min(14, Math.max(11, w / 2.9))}px 'Sofia Sans Extra Condensed',sans-serif`; g.textAlign = 'center'; g.fillText(ZW.PARTS[part].name, x + w / 2, base - 8, w - 1); x += w + gap;
+      const part = ZW.PART[id]; this.t.push({ id, part, x, w, y, h, cols, cw, rows, rh, lit: new Float32Array(rows * cols) }); g.fillStyle = 'rgb(0,167,163)'; g.font = `600 ${Math.min(14, Math.max(11, w / 2.9))}px 'Sofia Sans Extra Condensed',sans-serif`; g.textAlign = 'center'; g.fillText(ZW.PARTS[part].name, x + w / 2, base - 8, w - 1); x += w + gap;
     }
     this.by = []; for (const t of this.t) this.by[t.part] = t;
   }
@@ -44,10 +44,10 @@ export class City {
   run(on) { if (on === this.on) return; this.on = on; if (on) { const f = (now) => { if (!this.on) return; requestAnimationFrame(f); if (now - this.last < 31) return; const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; this.draw(dt); }; requestAnimationFrame(f); } }
   draw(dt) {
     const g = this.g, { W, H, dpr } = this; if (!W) return; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bg, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); const base = Math.min(H, this.base || H);
-    if (this.beat > 0.01) { const y = base * 0.35, q = g.createLinearGradient(0, y, 0, base); q.addColorStop(0, 'rgba(255,196,170,0)'); q.addColorStop(1, `rgba(255,196,170,${(this.beat * 0.3).toFixed(3)})`); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(0, y, W, base - y); g.globalCompositeOperation = 'source-over'; this.beat *= Math.exp(-dt * 3.2); for (const t of this.t) { g.fillStyle = C.near; } }
-    if (this.flash > 0.01 && !this.calm) { g.fillStyle = `rgba(255,226,214,${(this.flash * 0.3).toFixed(3)})`; g.fillRect(0, 0, W, base); this.flash *= Math.exp(-dt * 7); }
+    if (this.beat > 0.01) { const y = base * 0.35, q = g.createLinearGradient(0, y, 0, base); q.addColorStop(0, 'rgba(0,196,187,0)'); q.addColorStop(1, `rgba(0,196,187,${(this.beat * 0.3).toFixed(3)})`); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(0, y, W, base - y); g.globalCompositeOperation = 'source-over'; this.beat *= Math.exp(-dt * 3.2); for (const t of this.t) { g.fillStyle = C.near; } }
+    if (this.flash > 0.01 && !this.calm) { g.fillStyle = `rgba(227,244,241,${(this.flash * 0.3).toFixed(3)})`; g.fillRect(0, 0, W, base); this.flash *= Math.exp(-dt * 7); }
     const k = Math.exp(-dt * 5.5);
     for (const t of this.t) { const col = t.id === 'live' ? C.eis : t.id === 'pad' || t.id === 'choir' ? C.rauch : C.elf; if (this.beat > 0.02 || (this.flash > 0.02 && !this.calm)) { g.fillStyle = C.near; g.fillRect(t.x, t.y, t.w, base - t.y); g.drawImage(this.bg, t.x * dpr, t.y * dpr, t.w * dpr, (base - t.y) * dpr, t.x, t.y, t.w, base - t.y); } for (let i = 0; i < t.lit.length; i++) { const v = t.lit[i]; if (v < 0.03) continue; t.lit[i] = v * k; const a = (i / t.cols) | 0, b = i % t.cols; g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${v.toFixed(2)})`; g.fillRect(t.x + 3 + b * t.cw + 0.5, t.y + 6 + a * t.rh + 0.5, t.cw - 1, Math.max(3, t.rh - 2)); } }
-    if (this.rain > 0.01 && !this.calm) { const n = Math.min(this.drops.length, (this.rain * 110) | 0); g.strokeStyle = 'rgba(255,226,214,0.2)'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < n; i++) { const d = this.drops[i]; d[1] += dt * (1.1 + d[2]); if (d[1] > 1.05) { d[1] = -0.08; d[0] = (d[0] * 7.13 + 0.317) % 1; } const x = d[0] * (W + 30) - d[1] * 12, y = d[1] * H, l = 10 + d[2] * 16; g.moveTo(x, y); g.lineTo(x - l * 0.07, y + l); } g.stroke(); }
+    if (this.rain > 0.01 && !this.calm) { const n = Math.min(this.drops.length, (this.rain * 110) | 0); g.strokeStyle = 'rgba(227,244,241,0.2)'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < n; i++) { const d = this.drops[i]; d[1] += dt * (1.1 + d[2]); if (d[1] > 1.05) { d[1] = -0.08; d[0] = (d[0] * 7.13 + 0.317) % 1; } const x = d[0] * (W + 30) - d[1] * 12, y = d[1] * H, l = 10 + d[2] * 16; g.moveTo(x, y); g.lineTo(x - l * 0.07, y + l); } g.stroke(); }
   }
 }

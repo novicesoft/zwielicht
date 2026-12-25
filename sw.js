@@ -1,6 +1,6 @@
 /* Zwielicht – hält die App auf dem Telefon vor, damit sie auch ohne Netz startet.
  * Nach Änderungen an den Dateien VERSION hochzählen. */
-const VERSION = 'zwielicht-2';
+const VERSION = 'zwielicht-3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2', 'fonts/sofia-sans-condensed-latin-wght-normal.woff2', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   ...['params', 'dsp', 'voices', 'presets', 'core', 'composer', 'worklet'].map((f) => `engine/${f}.js`), ...['app', 'store', 'audio', 'controls', 'keyboard', 'city'].map((f) => `ui/${f}.js`)];
 
